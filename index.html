@@ -93,3 +93,627 @@
       box-shadow: 0 4px 14px rgba(0,0,0,0.05);
       border: 2px solid var(--border);
       margin-bottom: 20px;
+    }
+    .balance-card.ms-owes {
+      border-color: var(--bg-color);
+      background: var(--bg-bg);
+    }
+    .balance-card.bg-owes {
+      border-color: var(--ms-color);
+      background: var(--ms-bg);
+    }
+    .balance-label {
+      font-size: 0.9em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .balance-amount {
+      font-size: 2.5em;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .balance-sub {
+      font-size: 1.05em;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .balance-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .settle-btn {
+      background: var(--text);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 0.95em;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .settle-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .venmo-btn {
+      background: var(--venmo);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 0.95em;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .venmo-btn.hidden {
+      display: none;
+    }
+
+    /* Form Card */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      font-size: 1.1em;
+      margin-bottom: 12px;
+    }
+
+    .who-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .who-btn {
+      padding: 12px 8px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--card);
+      font-weight: 700;
+      font-size: 0.95em;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+    .who-btn.active.ms {
+      border-color: var(--ms-color);
+      background: var(--ms-bg);
+      color: var(--ms-color);
+    }
+    .who-btn.active.bg {
+      border-color: var(--bg-color);
+      background: var(--bg-bg);
+      color: var(--bg-color);
+    }
+
+    .form-row {
+      margin-bottom: 12px;
+    }
+    .form-row label {
+      display: block;
+      font-size: 0.85em;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input[type="number"],
+    input[type="text"],
+    input[type="date"] {
+      width: 100%;
+      padding: 12px;
+      font-size: 1em;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fafafa;
+      color: var(--text);
+    }
+    input:focus {
+      outline: none;
+      border-color: var(--ms-color);
+      background: #fff;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .tag-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      font-size: 0.85em;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tag-btn.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: var(--ms-color);
+      color: #fff;
+      font-size: 1.05em;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .submit-btn.bg-mode {
+      background: var(--bg-color);
+    }
+
+    /* History List */
+    .filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .filter-bar select {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.85em;
+      background: var(--card);
+    }
+
+    .entry-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .entry-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fcfcfd;
+    }
+    .entry-left {
+      flex: 1;
+      padding-right: 10px;
+    }
+    .entry-who {
+      display: inline-block;
+      font-size: 0.75em;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+    .entry-who.ms { background: var(--ms-bg); color: var(--ms-color); }
+    .entry-who.bg { background: var(--bg-bg); color: var(--bg-color); }
+    .entry-who.settle { background: #f3f4f6; color: #374151; }
+
+    .entry-desc {
+      font-weight: 600;
+      font-size: 0.98em;
+    }
+    .entry-meta {
+      font-size: 0.8em;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .entry-right {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .entry-amt {
+      font-weight: 800;
+      font-size: 1.05em;
+    }
+    .del-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.8em;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .del-btn:hover {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 20px 10px;
+      font-size: 0.95em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Family Tab Tracker</h1>
+      <div class="font-controls">
+        <button class="font-btn" id="fontDown" aria-label="Decrease text size">A-</button>
+        <button class="font-btn" id="fontUp" aria-label="Increase text size">A+</button>
+      </div>
+    </header>
+
+    <div class="sync-status">
+      <span class="dot" id="syncDot"></span>
+      <span id="syncText">Connecting to Firebase...</span>
+    </div>
+
+    <!-- Running Balance Banner -->
+    <div class="balance-card" id="balanceCard">
+      <div class="balance-label">Current Running Balance</div>
+      <div class="balance-amount" id="balanceAmount">$0.00</div>
+      <div class="balance-sub" id="balanceSub">All settled up!</div>
+      <div class="balance-actions">
+        <a class="venmo-btn hidden" id="venmoBtn" href="#" target="_blank" rel="noopener">Pay via Venmo</a>
+        <button class="settle-btn" id="settleBtn" disabled>Mark Settled Up</button>
+      </div>
+    </div>
+
+    <!-- Add Entry Form -->
+    <div class="card">
+      <h2>Add an Entry</h2>
+      <div class="who-toggle">
+        <button type="button" class="who-btn active ms" id="btnMS">Matt &amp; Stacie<br><small>are owed</small></button>
+        <button type="button" class="who-btn bg" id="btnBG">Boppa &amp; Grandma<br><small>are owed</small></button>
+      </div>
+
+      <form id="entryForm">
+        <div class="form-row">
+          <label for="amount">Amount ($)</label>
+          <input type="number" id="amount" step="0.01" min="0.01" placeholder="0.00" required />
+        </div>
+
+        <div class="form-row">
+          <label for="description">What is it for?</label>
+          <input type="text" id="description" placeholder="e.g., Groceries, dinner, kids' gift..." required />
+        </div>
+
+        <div class="tags" id="tagContainer">
+          <button type="button" class="tag-btn" data-tag="Groceries">Groceries</button>
+          <button type="button" class="tag-btn" data-tag="Dinner">Dinner</button>
+          <button type="button" class="tag-btn" data-tag="Kids">Kids</button>
+          <button type="button" class="tag-btn" data-tag="Gifts">Gifts</button>
+          <button type="button" class="tag-btn" data-tag="Errands">Errands</button>
+        </div>
+
+        <div class="form-row">
+          <label for="date">Date</label>
+          <input type="date" id="date" required />
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">Add to Matt &amp; Stacie's Credit</button>
+      </form>
+    </div>
+
+    <!-- History -->
+    <div class="card">
+      <div class="filter-bar">
+        <h2 style="margin:0;">History</h2>
+        <select id="filterSelect">
+          <option value="all">Show All</option>
+          <option value="ms">Matt &amp; Stacie Owed</option>
+          <option value="bg">Boppa &amp; Grandma Owed</option>
+        </select>
+      </div>
+      <div class="entry-list" id="entryList"></div>
+    </div>
+  </div>
+
+  <!-- Firebase Compat SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION
+    // =========================================================================
+    const VENMO_HANDLES = {
+      ms: "Matt-Haugen-5",   // Matt & Stacie's Venmo username
+      bg: "phylhaugen"       // Boppa & Grandma's Venmo username
+    };
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDiSwuPS6d6h6xkqZKTNCV30j--eqPwmHc",
+      authDomain: "movie-portal-d0737.firebaseapp.com",
+      projectId: "movie-portal-d0737",
+      storageBucket: "movie-portal-d0737.firebasestorage.app",
+      messagingSenderId: "572039151592",
+      appId: "1:572039151592:web:e05a8f2cbed8a89557ee5d"
+    };
+
+    const STORAGE_KEY = "family_tab_entries_v1";
+    const COLLECTION_NAME = "family_tab_entries";
+
+    let db = null;
+    let useFirebase = false;
+    let entries = [];
+    let selectedParty = "ms";
+    let selectedTag = "";
+
+    // DOM Elements
+    const syncDot = document.getElementById("syncDot");
+    const syncText = document.getElementById("syncText");
+    const balanceCard = document.getElementById("balanceCard");
+    const balanceAmount = document.getElementById("balanceAmount");
+    const balanceSub = document.getElementById("balanceSub");
+    const venmoBtn = document.getElementById("venmoBtn");
+    const settleBtn = document.getElementById("settleBtn");
+
+    const btnMS = document.getElementById("btnMS");
+    const btnBG = document.getElementById("btnBG");
+    const submitBtn = document.getElementById("submitBtn");
+    const entryForm = document.getElementById("entryForm");
+    const amountInput = document.getElementById("amount");
+    const descInput = document.getElementById("description");
+    const dateInput = document.getElementById("date");
+    const filterSelect = document.getElementById("filterSelect");
+    const entryList = document.getElementById("entryList");
+
+    const todayStr = new Date().toISOString().split("T")[0];
+    dateInput.value = todayStr;
+
+    // Font Size Controls
+    let fontScale = parseFloat(localStorage.getItem("family_tab_font_scale") || "1");
+    document.documentElement.style.setProperty("--font-scale", fontScale);
+    document.getElementById("fontUp").addEventListener("click", () => {
+      fontScale = Math.min(1.4, +(fontScale + 0.1).toFixed(1));
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+      localStorage.setItem("family_tab_font_scale", fontScale);
+    });
+    document.getElementById("fontDown").addEventListener("click", () => {
+      fontScale = Math.max(0.8, +(fontScale - 0.1).toFixed(1));
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+      localStorage.setItem("family_tab_font_scale", fontScale);
+    });
+
+    // Party Toggle
+    function setParty(party) {
+      selectedParty = party;
+      btnMS.classList.toggle("active", party === "ms");
+      btnBG.classList.toggle("active", party === "bg");
+      if (party === "ms") {
+        submitBtn.textContent = "Add to Matt & Stacie's Credit";
+        submitBtn.classList.remove("bg-mode");
+      } else {
+        submitBtn.textContent = "Add to Boppa & Grandma's Credit";
+        submitBtn.classList.add("bg-mode");
+      }
+    }
+    btnMS.addEventListener("click", () => setParty("ms"));
+    btnBG.addEventListener("click", () => setParty("bg"));
+
+    // Category Tags
+    document.querySelectorAll(".tag-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const tag = btn.dataset.tag;
+        if (selectedTag === tag) {
+          selectedTag = "";
+          btn.classList.remove("active");
+        } else {
+          document.querySelectorAll(".tag-btn").forEach(b => b.classList.remove("active"));
+          selectedTag = tag;
+          btn.classList.add("active");
+          if (!descInput.value.trim()) {
+            descInput.value = tag;
+          }
+        }
+      });
+    });
+
+    function fmtMoney(num) {
+      return "$" + Math.abs(num).toFixed(2);
+    }
+
+    function buildVenmoLink(handle, amount) {
+      const cleanAmt = Math.abs(amount).toFixed(2);
+      const note = encodeURIComponent("Family Tab settle up");
+      return `https://venmo.com/${encodeURIComponent(handle)}?txn=pay&amount=${cleanAmt}&note=${note}`;
+    }
+
+    function computeNetBalance() {
+      return entries.reduce((sum, e) => {
+        const amt = Number(e.amount) || 0;
+        return e.owedTo === "ms" ? sum + amt : sum - amt;
+      }, 0);
+    }
+
+    function render() {
+      const net = computeNetBalance();
+      balanceCard.classList.remove("ms-owes", "bg-owes");
+
+      if (Math.abs(net) < 0.005) {
+        balanceAmount.textContent = "$0.00";
+        balanceSub.textContent = "All settled up!";
+        settleBtn.disabled = true;
+        venmoBtn.classList.add("hidden");
+      } else if (net > 0) {
+        balanceCard.classList.add("bg-owes");
+        balanceAmount.textContent = fmtMoney(net);
+        balanceSub.textContent = "Boppa & Grandma owe Matt & Stacie";
+        settleBtn.disabled = false;
+        venmoBtn.href = buildVenmoLink(VENMO_HANDLES.ms, net);
+        venmoBtn.textContent = `Venmo Matt & Stacie ${fmtMoney(net)}`;
+        venmoBtn.classList.remove("hidden");
+      } else {
+        balanceCard.classList.add("ms-owes");
+        balanceAmount.textContent = fmtMoney(net);
+        balanceSub.textContent = "Matt & Stacie owe Boppa & Grandma";
+        settleBtn.disabled = false;
+        venmoBtn.href = buildVenmoLink(VENMO_HANDLES.bg, net);
+        venmoBtn.textContent = `Venmo Boppa & Grandma ${fmtMoney(net)}`;
+        venmoBtn.classList.remove("hidden");
+      }
+
+      const filter = filterSelect.value;
+      const filtered = entries
+        .filter(e => filter === "all" || e.owedTo === filter)
+        .sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.createdAt || 0) - (a.createdAt || 0));
+
+      if (filtered.length === 0) {
+        entryList.innerHTML = `<div class="empty-state">No entries yet. Add one above!</div>`;
+        return;
+      }
+
+      entryList.innerHTML = filtered.map(e => {
+        const isMS = e.owedTo === "ms";
+        const badgeClass = e.isSettlement ? "settle" : (isMS ? "ms" : "bg");
+        const badgeLabel = e.isSettlement
+          ? "SETTLED UP"
+          : (isMS ? "Matt & Stacie owed" : "Boppa & Grandma owed");
+        const tagText = e.tag ? ` • ${escapeHtml(e.tag)}` : "";
+        return `
+          <div class="entry-item">
+            <div class="entry-left">
+              <span class="entry-who ${badgeClass}">${badgeLabel}</span>
+              <div class="entry-desc">${escapeHtml(e.description)}</div>
+              <div class="entry-meta">${escapeHtml(e.date)}${tagText}</div>
+            </div>
+            <div class="entry-right">
+              <div class="entry-amt">${fmtMoney(e.amount)}</div>
+              <button class="del-btn" data-id="${escapeHtml(e.id)}" aria-label="Delete entry">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      entryList.querySelectorAll(".del-btn").forEach(btn => {
+        btn.addEventListener("click", () => deleteEntry(btn.dataset.id));
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
+    }
+
+    async function addEntry(entry) {
+      if (useFirebase) {
+        await db.collection(COLLECTION_NAME).doc(entry.id).set(entry);
+      } else {
+        entries.push(entry);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+        render();
+      }
+    }
+
+    async function deleteEntry(id) {
+      if (!confirm("Delete this entry?")) return;
+      if (useFirebase) {
+        await db.collection(COLLECTION_NAME).doc(id).delete();
+      } else {
+        entries = entries.filter(e => e.id !== id);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+        render();
+      }
+    }
+
+    entryForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const amount = parseFloat(amountInput.value);
+      const description = descInput.value.trim();
+      const date = dateInput.value || todayStr;
+      if (!amount || amount <= 0 || !description) return;
+
+      const entry = {
+        id: "ent_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+        owedTo: selectedParty,
+        amount: Math.round(amount * 100) / 100,
+        description,
+        tag: selectedTag,
+        date,
+        isSettlement: false,
+        createdAt: Date.now()
+      };
+
+      await addEntry(entry);
+      amountInput.value = "";
+      descInput.value = "";
+      selectedTag = "";
+      document.querySelectorAll(".tag-btn").forEach(b => b.classList.remove("active"));
+    });
+
+    settleBtn.addEventListener("click", async () => {
+      const net = computeNetBalance();
+      if (Math.abs(net) < 0.005) return;
+      const msg = net > 0
+        ? `Mark that Boppa & Grandma paid ${fmtMoney(net)} to settle up?`
+        : `Mark that Matt & Stacie paid ${fmtMoney(net)} to settle up?`;
+      if (!confirm(msg)) return;
+
+      const entry = {
+        id: "set_" + Date.now(),
+        owedTo: net > 0 ? "bg" : "ms",
+        amount: Math.round(Math.abs(net) * 100) / 100,
+        description: net > 0
+          ? "Settled up (Boppa & Grandma paid)"
+          : "Settled up (Matt & Stacie paid)",
+        tag: "Payment",
+        date: todayStr,
+        isSettlement: true,
+        createdAt: Date.now()
+      };
+      await addEntry(entry);
+    });
+
+    filterSelect.addEventListener("change", render);
+
+    function init() {
+      if (firebaseConfig && typeof firebase !== "undefined") {
+        try {
+          firebase.initializeApp(firebaseConfig);
+          db = firebase.firestore();
+          useFirebase = true;
+          syncDot.classList.add("online");
+          syncText.textContent = "Synced live with Firebase";
+
+          db.collection(COLLECTION_NAME).onSnapshot(snapshot => {
+            entries = snapshot.docs.map(doc => doc.data());
+            render();
+          }, err => {
+            console.error(err);
+            syncDot.classList.remove("online");
+            syncText.textContent = "Sync error – check Firebase rules";
+          });
+          return;
+        } catch (e) {
+          console.error("Firebase init failed, falling back to localStorage:", e);
+        }
+      }
+
+      try {
+        entries = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        entries = [];
+      }
+      render();
+    }
+
+    init();
+  </script>
+</body>
+</html>
